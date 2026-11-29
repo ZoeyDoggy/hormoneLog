@@ -129,6 +129,20 @@
 
         renderTime.value.push(performance.now() - renderTime.value[0])
 
+
+
+        // for (let i = 0; i < 5000; i++) {
+        //     let randx = Math.random() * (xMax - xMin) + xMin;
+        //     let y = PKRandomFunctions(options.fudgeFactor * conversionFactor)[entry.model](randx, entry.dose, true, entry.time)
+        //     steadyStateUncertaintyCloud.push({
+        //         Time: randx,
+        //         E2: y
+        //     });
+        // }
+
+
+
+
         for (let i = 0; i < customDoseCurve.length; i++) {
 
             customDoseCurve[i].Time = epoch + Math.round(customDoseCurve[i].Time * 86400) * 1000;
@@ -161,6 +175,17 @@
                 color: flavors.macchiato.colors.text.hex,
                 width: 1
             },
+        };
+
+        var trace3 = {
+            x: customDoseCurve.map(a => a.Time).concat(customDoseCurve.map(a => a.Time).reverse()),
+            y: customDoseCurve.map(a => Math.max(a.E2 + 100, 0)).concat(customDoseCurve.map(a => Math.max(a.E2 - 100, 0)).reverse()),
+            fill: "tozerox", 
+            fillcolor: "rgba(231,107,243,0.2)", 
+            line: {color: "transparent"}, 
+            name: "Ideal", 
+            showlegend: false, 
+            type: "scatter"
         };
 
         var filteredEstradiol = props.testsData.filter((object) => object.test == 'Estradiol' && object.recipient == props.recipient);
@@ -201,7 +226,7 @@
             }
         };
 
-        var data = [estradiolCurve, estradiolLevels, testosteroneLevels];
+        var data = [estradiolCurve, estradiolLevels, testosteroneLevels, trace3];
 
         var layout = {
             title: {
