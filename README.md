@@ -25,20 +25,15 @@
 - [ ] changing line color based on ester
 - [ ] target range
 
-- [ ] exact date ranges on rangeView
-- [x] firefox support for rangeView
-- [ ] chrome support for rangeView
-- [ ] make rangeview auto update when set to zero
-- [ ] set rangeview to zero when at the start or end of graph
+- [x] range view changed to plotly built in
+- [ ] remember range view on reload
 
-- [ ] area of uncertainty
+- [x] area of uncertainty (poorly implemented)
 
 - [ ] tooltip update
 - [ ] style for highlighted data
 
 - [ ] show multiple people on graph if no recipient is selected
-
-- [ ] evaluate migrating to plotly
 
 #### Optimization
 - [ ] dynamically update interval size
