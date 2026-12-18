@@ -125,7 +125,7 @@
         
         renderTime.value.push(performance.now() - renderTime.value[0])
 
-        let customDoseCurve = fillCurve(t => e2multidose3C(t, doses, times, models, conversionFactor, false, false), 0, interval, 5000);
+        let customDoseCurve = fillCurve(t => e2multidose3C(t, doses, times, models, conversionFactor, false, false), 0, interval, 20000);
 
         renderTime.value.push(performance.now() - renderTime.value[0])
 
@@ -177,14 +177,16 @@
             },
         };
 
-        var trace3 = {
+        const errorBarSize = 200;
+
+        var estradiolErrorBars = {
             x: customDoseCurve.map(a => a.Time).concat(customDoseCurve.map(a => a.Time).reverse()),
-            y: customDoseCurve.map(a => Math.max(a.E2 + 100, 0)).concat(customDoseCurve.map(a => Math.max(a.E2 - 100, 0)).reverse()),
+            y: customDoseCurve.map(a => Math.max(a.E2 + errorBarSize, 0)).concat(customDoseCurve.map(a => Math.max(a.E2 - errorBarSize, 0)).reverse()),
             fill: "tozerox", 
             fillcolor: "rgba(231,107,243,0.2)", 
             line: {color: "transparent"}, 
-            name: "Ideal", 
-            showlegend: false, 
+            name: 'Estimated Estradiol Levels - Error Bars', 
+            showlegend: true, 
             type: "scatter"
         };
 
@@ -216,6 +218,7 @@
             mode: 'markers',
             type: 'scatter',
             name: 'Testosterone Labs', 
+            yaxis: 'y2',
             marker: {
                 color: `rgb(${flavors.macchiato.colors.blue.rgb.r}, ${flavors.macchiato.colors.blue.rgb.g}, ${flavors.macchiato.colors.blue.rgb.b}, 0.4)`,
                 size: 5,
@@ -226,7 +229,7 @@
             }
         };
 
-        var data = [estradiolCurve, estradiolLevels, testosteroneLevels, trace3];
+        var data = [estradiolCurve, estradiolErrorBars, estradiolLevels, testosteroneLevels];
 
         var layout = {
             title: {
@@ -271,8 +274,42 @@
                 //     },
                 //     {step: 'all'}
                 // ]},
-                rangeslider: {range: []},
+                rangeslider: {
+                    range: [],
+                    thickness: .1
+                },
                 type: 'date',
+            },
+
+            yaxis: {
+                autorange: 'true',
+                rangemode: 'tozero',
+                unifiedhovertitle: {text: 'T'},
+                automargin: true,
+                // title: {
+                //     text: 'E2',
+                //     font: {color: flavors.macchiato.colors.red.hex}
+                // },
+                tickfont: {
+                    size: 10,
+                    color: flavors.macchiato.colors.red.hex}
+            },
+
+            yaxis2: {
+       
+                rangemode: 'tozero',
+                range: [0, 400],
+                unifiedhovertitle: {text: 'T'},
+                automargin: true,
+                // title: {
+                //     text: 'T',
+                //     font: {color: flavors.macchiato.colors.blue.hex},
+                // },
+                tickfont: {
+                    size: 10,
+                    color: flavors.macchiato.colors.blue.hex},
+                overlaying: 'y',
+                side: 'right',
             },
 
             shapes: [
