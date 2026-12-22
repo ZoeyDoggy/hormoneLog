@@ -26,6 +26,7 @@
 - [ ] target range
 
 - [x] range view changed to plotly built in
+- [ ] rangeView only show primary line
 - [ ] remember range view on reload
 
 - [x] area of uncertainty (poorly implemented)
@@ -33,14 +34,9 @@
 - [ ] tooltip update
 - [ ] style for highlighted data
 
+- [ ] smooth fuzzy line
+
 - [ ] show multiple people on graph if no recipient is selected
-
-#### Optimization
-- [ ] dynamically update interval size
-    - [ ] refine line in background ?
-- [ ] reduce repeated renders
-- [ ] separate different update types (full line reload for changed data, render reload for view change)
-
 
 ### Table
 - [ ] collapsible tables

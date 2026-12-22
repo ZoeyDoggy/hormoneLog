@@ -15,6 +15,7 @@
   const tests = ref();
 
   const recipients = ref([]);
+  const vials = ref([]);
   const focusedRecipient = ref(localStorage.getItem("recipient"))
 
   const activeData = ref({'uuid': [], 'date': ''});
@@ -27,6 +28,19 @@
         watch(() => injections.value, () => {
           recipients.value = Array.from( new Set( injections.value.map(a => a.recipient)));
           recipients.value.push('All');
+          
+          for(const vial of Array.from( new Set( injections.value.map(a => a.vial)))) {
+            
+            var val = {'vial': vial};
+
+            const targetVial = injections.value.findLast((element) => element.vial == vial);
+            val['ester'] = targetVial.ester;
+            val['concentration'] = targetVial.concentration;
+            val['time'] = timeAgo(targetVial.time);
+            
+            vials.value.push(val);
+          }
+          
           // console.log(Array.from( new Set( injections.value.map(a => a.ester) ) ))
         })
         watch(() => tests.value, () => {
@@ -34,6 +48,27 @@
           // console.log(Array.from( new Set( tests.value.map(a => a.unit) ) ))
         })
     })
+
+  function timeAgo(input) {
+    const date = (input instanceof Date) ? input : new Date(input);
+    const formatter = new Intl.RelativeTimeFormat('en');
+    const ranges = {
+      years: 3600 * 24 * 365,
+      months: 3600 * 24 * 30,
+      weeks: 3600 * 24 * 7,
+      days: 3600 * 24,
+      hours: 3600,
+      minutes: 60,
+      seconds: 1
+    };
+    const secondsElapsed = (date.getTime() - Date.now()) / 1000;
+    for (let key in ranges) {
+      if (ranges[key] < Math.abs(secondsElapsed)) {
+        const delta = secondsElapsed / ranges[key];
+        return formatter.format(Math.round(delta), key);
+      }
+    }
+  }
 </script>
 
 <template>
@@ -71,6 +106,7 @@
 
       <h3>debug</h3>
       <div>{{ activeData }}</div>
+      <div v-for="vial in vials">{{ vial }}</div>
     </div>
 
     
