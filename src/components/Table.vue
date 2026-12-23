@@ -5,7 +5,7 @@
 
     import { SquarePen, Save, Trash, X, Check, Syringe, TestTubeDiagonal } from '@lucide/vue';
 
-    const props = defineProps(['URL', 'path', 'recipient', 'activeData']);
+    const props = defineProps(['URL', 'path', 'recipient', 'activeData', 'columns']);
 
     const result = ref([{}]);
 
@@ -172,6 +172,12 @@
 
     onMounted(() => {
 
+        columnUpdate();
+
+        watch(() => props.recipient, (newFocus, oldFocus) => {
+            columnUpdate(newFocus, oldFocus);
+        });
+
         watch(() => props.activeData, (newFocus, oldFocus) => {
 
             for(const item of newFocus.uuid) {
@@ -201,6 +207,13 @@
             }
         })
     });
+
+    function columnUpdate() {
+
+        if (props.recipient != 'All' && props.recipient != undefined) {
+            props.columns.splice(props.columns.indexOf('recipient'), 1);
+        }
+    }
 
     function updateActiveData(row) {
 
@@ -234,19 +247,21 @@
             <h3>{{ props.path }}</h3>
             <div>{{ putParams }}</div>
             <div>{{ postParams }}</div>
+            <div>{{ props.columns }}</div>
         </div>
         
         <table>
             <thead>
                 <tr>
-                    <template v-for="item in Object.keys(result[0])">
-                        <th  v-if="item != 'uuid'" :class="`${item}Column ${columnCollapse(item)}`">{{ item }}</th>
+                    <!-- <template v-for="item in Object.keys(result[0])"> -->
+                    <template v-for="key in props.columns">
+                        <th  v-if="key != 'uuid'" :class="`${key}Column ${columnCollapse(key)}`">{{ key }}</th>
                     </template>
                     <th :class="`buttonColumn`"></th>
                 </tr>
     
                 <tr>
-                    <template v-for="(item, key) in result[0]">
+                    <template v-for="key in props.columns">
                         <td v-if="key != 'uuid'" :class="columnCollapse(key)">
                             <div class="inputDiv"> 
                                 <select v-if="['ester', 'site', 'recipient', 'vial', 'test', 'unit'].includes(key)" :value="postParams.get(key)" @change="event => updatePostParams(key, event.target.value)">
@@ -273,16 +288,14 @@
                     class="hoverInteract"
                     @click="updateActiveData(row)"
                     >
-                        <template v-for="(data, key) in row">
-    
-                            <template v-if="key != 'uuid'">
-                                <td v-if="focusRow != row.uuid" :class="columnCollapse(key)">{{ formatData(key, data) }}</td>
-                                <td v-else><input :class="columnCollapse(key)" :type="inputType[key]" :placeholder="key" :value="formatInput(key, putParams.get(key))" @change="event => updatePutParams(key, event.target.value)"></td>
-                            </template>
-    
+                        <template v-for=" key in props.columns">
+           
+                            <td v-if="focusRow != row.uuid" :class="columnCollapse(key)">{{ formatData(key, row[key]) }}</td>
+                            <td v-else><input :class="columnCollapse(key)" :type="inputType[key]" :placeholder="key" :value="formatInput(key, putParams.get(key))" @change="event => updatePutParams(key, event.target.value)"></td>
                         </template>
                         
                         <td v-if="focusRow != row.uuid"><button id="rowEdit" @click="focusRow = row.uuid"><SquarePen /></button></td>
+
                         <template v-else>
                             <td><button @click="putObject"><Save /></button></td>
                             <td><button @click="deleteObject"><Trash /></button></td>

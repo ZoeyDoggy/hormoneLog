@@ -114,11 +114,34 @@
   
 
   <div id="dataView">
-    <Calendar :recipient="focusedRecipient" :injectionsData="injections" :testsData="tests" :activeData="activeData" @activeData="(data) => activeData = data"></Calendar>
+    <Calendar 
+      :recipient="focusedRecipient" 
+      :injectionsData="injections" 
+      :testsData="tests" 
+      :activeData="activeData" 
+      @activeData="(data) => activeData = data">
+    </Calendar>
 
-    <Table :recipient="focusedRecipient" :URL="URL" :path="'injections'" id="injectionsTable" :activeData="activeData" @update="callback => injections = callback" @activeData="(data) => activeData = data"></Table>
+    <Table 
+      :columns="['time', 'vial', 'ester', 'concentration', 'dose', 'site', 'recipient', 'notes']"
+      :recipient="focusedRecipient" 
+      :URL="URL" 
+      :path="'injections'" 
+      id="injectionsTable" 
+      :activeData="activeData" 
+      @update="callback => injections = callback" 
+      @activeData="(data) => activeData = data">
+    </Table>
   
-    <Table :recipient="focusedRecipient" :URL="URL" :path="'tests'" id="testsTable" :activeData="activeData" @update="callback => tests = callback" @activeData="(data) => activeData = data"></Table>
+    <Table 
+      :columns="['time', 'test', 'unit', 'value', 'recipient', 'notes']"
+      :recipient="focusedRecipient" 
+      :URL="URL" :path="'tests'" 
+      id="testsTable" 
+      :activeData="activeData" 
+      @update="callback => tests = callback" 
+      @activeData="(data) => activeData = data">
+    </Table>
   </div>
 </template>
 
